@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { readFileSync, mkdirSync, rmSync } from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';
-import { runCliOutput, stripLogo, hasLogo } from './test-utils.ts';
+import { runCli, runCliOutput, stripLogo, hasLogo } from './test-utils.ts';
 
 describe('skills CLI', () => {
   const originalCwd = process.cwd();
@@ -61,6 +61,11 @@ describe('skills CLI', () => {
   });
 
   describe('unknown command', () => {
+    it('should exit with a non-zero code', () => {
+      // `cvmi update` relies on this to detect a failed reinstall.
+      expect(runCli(['unknown-command']).exitCode).toBe(1);
+    });
+
     it('should show error for unknown command', () => {
       const output = runCliOutput(['unknown-command']);
       expect(output).toMatchInlineSnapshot(`
@@ -102,7 +107,8 @@ describe('skills CLI', () => {
     });
 
     it('should not display logo for update command', { timeout: 30000 }, () => {
-      const output = runCliOutput(['update']);
+      // Use an empty home so the test never reinstalls the developer's real skills.
+      const output = runCli(['update'], undefined, { HOME: testDir, USERPROFILE: testDir }).stdout;
       expect(hasLogo(output)).toBe(false);
     });
   });

@@ -659,7 +659,7 @@ async function runUpdate(): Promise<void> {
     // Use cvmi CLI to reinstall with -g -y flags
     const result = spawnSync(
       'npx',
-      ['-y', 'cvmi', entry.sourceUrl, '--skill', update.name, '-g', '-y'],
+      ['-y', 'cvmi', 'add', entry.sourceUrl, '--skill', update.name, '-g', '-y'],
       {
         stdio: ['inherit', 'pipe', 'pipe'],
       }
@@ -1108,6 +1108,7 @@ async function main(): Promise<void> {
     default:
       console.log(`Unknown command: ${command}`);
       console.log(`Run ${BOLD}cvmi --help${RESET} for usage.`);
+      process.exitCode = 1;
   }
 }
 
