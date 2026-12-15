@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     };
     fetcherVersion = 3;
-    hash = "sha256-vePowTRaq9C7fc0irmqB6DOd03k6JEqd+F26yujDAuI=";
+    hash = "sha256-G7KS2v1e4y/0nHWaABwFGuRIGs/V7AqOF5gZxv6SvDw=";
   };
 
   HUSKY = "0";

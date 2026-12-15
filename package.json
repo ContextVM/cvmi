@@ -92,7 +92,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@contextvm/sdk": "^0.13.9",
+    "@contextvm/sdk": "^0.14.5",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "json-schema-to-typescript": "15.0.4",
     "nostr-tools": "^2.23.9",
